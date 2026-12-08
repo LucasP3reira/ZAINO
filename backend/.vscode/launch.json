@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "ZAINO backend (dev)",
+      "request": "launch",
+      "mainClass": "com.zaino.ZainoApplication",
+      "projectName": "zaino",
+      "args": "--spring.profiles.active=dev",
+      // Variáveis lidas do arquivo .env (copie de .env.example). Nunca versione o .env.
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}
