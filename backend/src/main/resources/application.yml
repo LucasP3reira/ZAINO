@@ -1,0 +1,37 @@
+# Credenciais e segredos SEMPRE por variável de ambiente (nunca no Git).
+spring:
+  config:
+
+
+
+    import: optional:file:.env[.properties]
+  datasource:
+    # Usuário da aplicação: só DML (SELECT/INSERT/UPDATE/DELETE)
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/postgres}
+    username: ${DB_USER:app_zaino}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      # "validate": o Hibernate só CONFERE entidades x tabelas. Quem altera o schema é o Flyway.
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # O Flyway precisa de um usuário com DDL (dono do schema), diferente do app_zaino.
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/postgres}
+    user: ${FLYWAY_USER:postgres}
+    password: ${FLYWAY_PASSWORD}
+    # Banco já existente sem histórico: considera a V1 aplicada e roda da V2 em diante.
+    baseline-on-migrate: true
+    baseline-version: 1
+    validate-on-migrate: true
+    # Injeta a chave de criptografia nas migrations (ex.: carga de pagamento.chave_pix).
+    placeholders:
+      chave_criptografia: ${PIX_ENCRYPTION_KEY}
+
+app:
+  # Mesma chave usada para criptografar/descriptografar pagamento.chave_pix.
+  pix-encryption-key: ${PIX_ENCRYPTION_KEY}
