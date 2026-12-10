@@ -24,4 +24,12 @@ public class Carrinho {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_pagamento", nullable = false)
     private Pagamento pagamento;
+    @Column(name = "id_usuario")
+    private Long idUsuario;
+
+    @Column(name = "cep_destino")
+    private java.math.BigDecimal cepDestino;
+
+    @Column(name = "status")
+    private String status;
 }

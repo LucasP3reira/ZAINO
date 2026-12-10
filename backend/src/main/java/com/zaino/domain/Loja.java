@@ -1,7 +1,8 @@
 package com.zaino.domain;
 
 import jakarta.persistence.*;
-import lombok.Getter;
+import lombok
+        .Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
@@ -29,4 +30,9 @@ public class Loja {
     private Boolean fazFrete;
 
     @Column(nullable = false) private java.math.BigDecimal cep;
+    @Column(name = "latitude")
+    private Double latitude;
+
+    @Column(name = "longitude")
+    private Double longitude;
 }

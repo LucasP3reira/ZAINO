@@ -1,5 +1,10 @@
 # Credenciais e segredos SEMPRE por variável de ambiente (nunca no Git).
 spring:
+  config:
+
+
+
+    import: optional:file:.env[.properties]
   datasource:
     # Usuário da aplicação: só DML (SELECT/INSERT/UPDATE/DELETE)
     url: ${DB_URL:jdbc:postgresql://localhost:5432/postgres}
