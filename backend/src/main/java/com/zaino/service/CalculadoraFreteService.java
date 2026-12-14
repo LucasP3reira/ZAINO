@@ -3,6 +3,8 @@ package com.zaino.service;
 import com.zaino.domain.Freteiro;
 import com.zaino.domain.Loja;
 import com.zaino.dto.CotacaoFreteDTO;
+import com.zaino.exception.RecursoNaoEncontradoException;
+import com.zaino.exception.RequisicaoInvalidaException;
 import com.zaino.repository.FreteiroRepository;
 import com.zaino.repository.LojaRepository;
 import org.springframework.stereotype.Service;
@@ -27,15 +29,19 @@ public class CalculadoraFreteService {
     }
 
     public List<CotacaoFreteDTO> cotarFrete(Long idLoja, int quantidade, String cepDestino, boolean perecivel) {
+        if (quantidade < 1) {
+            throw new RequisicaoInvalidaException("A quantidade deve ser de pelo menos 1.");
+        }
+
         Loja loja = lojaRepository.findById(idLoja)
-                .orElseThrow(() -> new IllegalArgumentException("Loja não encontrada: " + idLoja));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Loja não encontrada: " + idLoja));
 
         double latOrigem, lonOrigem;
         if (loja.getLatitude() != null && loja.getLongitude() != null) {
             latOrigem = loja.getLatitude();
             lonOrigem = loja.getLongitude();
         } else {
-            var orig = cepService.buscarCoordenadas(loja.getCep().toPlainString());
+            var orig = cepService.buscarCoordenadas(loja.getCep().toBigInteger().toString());
             latOrigem = orig.lat();
             lonOrigem = orig.lon();
             loja.setLatitude(latOrigem);

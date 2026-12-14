@@ -1,6 +1,6 @@
 # ZAINO – backend
 
-Spring Boot 3 (Java 21) + PostgreSQL + Flyway.
+Spring Boot 3 (Java 25) + PostgreSQL + Flyway.
 
 ## Estrutura
 ```
@@ -24,7 +24,7 @@ backend/
 ```
 
 ## Pré-requisitos
-JDK 21, Maven 3.9+, PostgreSQL com banco `postgres`, extensões Java e Spring Boot do VS Code.
+JDK 25, Maven 3.9+, PostgreSQL com banco `postgres`, extensões Java e Spring Boot do VS Code.
 
 ## Primeira execução
 1. Como DBA (uma vez): `psql -d postgres -v senha='SENHA_FORTE' -f db-admin/criar_usuario_app.sql`
