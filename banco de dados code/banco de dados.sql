@@ -1,3 +1,4 @@
+--Nova senha 123456789abc
 --Extensão nativa de criptografia no banco
 create extension IF not exists pgcrypto;
 

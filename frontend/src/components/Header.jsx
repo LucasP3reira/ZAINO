@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 /** Faixa superior + logo + busca + ações (conta, favoritos, carrinho). */
-export default function Header({ linksTopo = [], onBuscar = () => {}, itensCarrinho = 0 }) {
+export default function Header({ linksTopo = [], onBuscar = () => {}, itensCarrinho = 0, itensFavoritos = 0 }) {
   const [termo, setTermo] = useState("");
   return (
     <header>
@@ -19,8 +19,8 @@ export default function Header({ linksTopo = [], onBuscar = () => {}, itensCarri
         </form>
         <nav className="acoes">
           <a href="#"><span>👤</span>Minha conta ▾</a>
-          <a href="#"><span>♡</span>Meus favoritos</a>
-          <a href="#"><span>🛒{itensCarrinho > 0 && <b className="badge">{itensCarrinho}</b>}</span>Carrinho</a>
+          <a href="#/favoritos"><span>♡{itensFavoritos > 0 && <b className="badge">{itensFavoritos}</b>}</span>Meus favoritos</a>
+          <a href="#/carrinho"><span>🛒{itensCarrinho > 0 && <b className="badge">{itensCarrinho}</b>}</span>Carrinho</a>
         </nav>
       </div>
     </header>
